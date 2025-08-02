@@ -1,0 +1,277 @@
+ /* :root{
+    --bg-color:#fdfcfd;
+    --text-color:#111;
+    --card-bg: rgba(255,255,255,0.05);
+     --highlight: #8a2be2;
+     --glass-blur: 12px;
+    --glow: 0 0 15px #8a2be2;
+
+}
+
+
+
+
+body {
+    margin: 0;
+    font-family: 'poppins',sans-serif;
+    background: var(--bg--color);
+    color: var(--text-color);
+    transition: all 0.5s ease-in-out;
+    overflow-x: hidden;
+
+
+
+}
+
+body.dark-theme{
+    --bg-color: #0f0f0f;
+    --text-color: #f4f4f4; 
+    --card-bg: rgba(255,255,255,0.05);
+    --highlight: #00e5ff;
+    --glow: 0 0 15px #00e5ff;
+
+}
+
+.container{
+    padding: 3rem;
+    max-width: 1100px;
+    margin: auto;
+    animation: fadeln 1.5s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideinTop is ease;
+    border-bottom: 1px solid var(--highlight);
+    padding-bottom: 1rem;
+
+}
+.card-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.card{
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    width: 250px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px;
+    backdrop-filter: blur(var(--glass-blur));
+
+    transition: transform 0.4s ease,box-shadow 0.4s ease;
+    animation:floatUp 1.2s ease forwards;
+    opacity: 0;
+
+    transform: translate(40px);
+
+    border: 1px solid var(--highlight);
+
+
+
+}
+
+
+
+.card:hover{
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: var(--glow);
+}
+input[type="text"]{
+    padding: 0,7rem;
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--highlight);
+    background-color: rgba(255,255,255,0.1);
+    color:var(--text-color);
+    font-family: 1rem;
+    transition: box-shadow 0.3s ease;
+
+
+}
+
+.theme-toggle{
+    background-color:  var(--highlight);
+    border: none;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-weight: bolder;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: var(--glow);
+    transition: background 0.3s ease;
+
+}
+
+.theme-toggle{
+    background: #111;
+
+}
+
+
+
+
+@keyframes fadeIn{
+    0%{opacity: 0;}
+    100%{opacity: 1;}
+
+
+}
+@keyframes slideInTop{
+    0%{transform: translateY(-40); opacity: 0;}
+    100%{transform: translateY(0); opacity: 1;}
+
+
+}
+
+@keyframes floatUp{
+     0%{transform: translateY(4px0); opacity: 0;}
+    100%{transform: translateY(0); opacity: 1;}
+
+} 
+
+ */
+
+ :root {
+    --bg-color: #fdfcfd;
+    --text-color: #111;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --highlight: #8a2be2;
+    --glass-blur: 12px;
+    --glow: 0 0 15px #8a2be2;
+}
+
+body {
+    margin: 0;
+    font-family: 'poppins', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.5s ease-in-out;
+    overflow-x: hidden;
+}
+
+/* dark theme */
+body.dark-theme {
+    --bg-color: #0f0f0f;
+    --text-color: #f4f4f4;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --highlight: #00e5ff;
+    --glow: 0 0 15px #00e5ff;
+}
+
+.container {
+    padding: 3rem;
+    max-width: 1100px;
+    margin: auto;
+    animation: fadeIn 1.5s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideInTop 1s ease;
+    border-bottom: 1px solid var(--highlight);
+    padding-bottom: 1rem;
+}
+
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    justify-content: center;
+    width: 100%;          /* ✅ Add this line */
+    max-width: 100%;
+}
+
+.card {
+    width: 250px; /* ✅ FIXED: Make cards horizontal */
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px;
+    backdrop-filter: blur(var(--glass-blur)); /* ✅ FIXED: Typo 'blue' -> 'blur' */
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: floatUp 1.2s ease forwards;
+    opacity: 0;
+    transform: translateY(40px);
+    border: 1px solid var(--highlight);
+}
+
+.card:hover {
+    transform: scale(1.03) rotate(1deg);
+    box-shadow: var(--glow);
+}
+
+input[type="text"] {
+    padding: 0.7rem; /* ✅ FIXED: Typo ',' -> '.' */
+    width: 100%;
+    margin-top: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--highlight);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    font-family: 1rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.theme-toggle {
+    background-color: var(--highlight);
+    border: none;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-weight: bolder;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: var(--glow);
+    transition: background 0.3s ease;
+}
+
+.theme-toggle {
+    background: #111;
+}
+
+/* ========================================Animations========================================= */
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInTop {
+    0% {
+        transform: translateY(-40px); /* ✅ FIXED: Missing 'px' */
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(40px); /* ✅ FIXED: Typo '4px0' */
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
